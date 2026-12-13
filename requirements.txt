@@ -1,0 +1,18 @@
+# Tested with Python 3.10 on Apple Silicon (MPS) and CPU.
+# Install: .venv/bin/pip install -r requirements.txt
+
+# used by the code in src/
+torch==2.14.1
+numpy==2.2.6
+scikit-learn==1.7.2
+joblib==1.6.0
+# keep this pin: newer scipy wheels fail to load on recent macOS versions
+scipy==1.14.1
+
+# prerequisites listed in the official Moment-DETR README
+tqdm==4.70.1
+ipython==8.39.0
+easydict==1.15
+tensorboard==2.22.0
+tabulate==0.10.0
+pandas==2.3.3

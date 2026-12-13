@@ -1,0 +1,171 @@
+{
+  "best": {
+    "k_smooth": 5,
+    "gap": 2,
+    "scoring": "contrast"
+  },
+  "grid": [
+    [
+      19.7,
+      16.7,
+      {
+        "k_smooth": 1,
+        "gap": 0,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      6.68,
+      3.55,
+      {
+        "k_smooth": 1,
+        "gap": 0,
+        "scoring": "mean"
+      }
+    ],
+    [
+      21.68,
+      18.2,
+      {
+        "k_smooth": 1,
+        "gap": 1,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      9.81,
+      5.35,
+      {
+        "k_smooth": 1,
+        "gap": 1,
+        "scoring": "mean"
+      }
+    ],
+    [
+      23.06,
+      19.7,
+      {
+        "k_smooth": 1,
+        "gap": 2,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      12.29,
+      7.8,
+      {
+        "k_smooth": 1,
+        "gap": 2,
+        "scoring": "mean"
+      }
+    ],
+    [
+      24.48,
+      23.9,
+      {
+        "k_smooth": 3,
+        "gap": 0,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      11.78,
+      7.75,
+      {
+        "k_smooth": 3,
+        "gap": 0,
+        "scoring": "mean"
+      }
+    ],
+    [
+      25.12,
+      24.35,
+      {
+        "k_smooth": 3,
+        "gap": 1,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      13.23,
+      9.35,
+      {
+        "k_smooth": 3,
+        "gap": 1,
+        "scoring": "mean"
+      }
+    ],
+    [
+      25.23,
+      24.55,
+      {
+        "k_smooth": 3,
+        "gap": 2,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      13.93,
+      10.25,
+      {
+        "k_smooth": 3,
+        "gap": 2,
+        "scoring": "mean"
+      }
+    ],
+    [
+      25.4,
+      25.55,
+      {
+        "k_smooth": 5,
+        "gap": 0,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      13.39,
+      8.1,
+      {
+        "k_smooth": 5,
+        "gap": 0,
+        "scoring": "mean"
+      }
+    ],
+    [
+      25.77,
+      25.8,
+      {
+        "k_smooth": 5,
+        "gap": 1,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      14.53,
+      9.65,
+      {
+        "k_smooth": 5,
+        "gap": 1,
+        "scoring": "mean"
+      }
+    ],
+    [
+      25.83,
+      25.85,
+      {
+        "k_smooth": 5,
+        "gap": 2,
+        "scoring": "contrast"
+      }
+    ],
+    [
+      15.28,
+      10.85,
+      {
+        "k_smooth": 5,
+        "gap": 2,
+        "scoring": "mean"
+      }
+    ]
+  ]
+}

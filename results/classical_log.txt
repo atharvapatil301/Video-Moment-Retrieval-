@@ -1,0 +1,237 @@
+  Q, _ = normalizer(A @ Q)
+  Q, _ = normalizer(A @ Q)
+  Q, _ = normalizer(A @ Q)
+  Q, _ = normalizer(A.T @ Q)
+  Q, _ = normalizer(A.T @ Q)
+  Q, _ = normalizer(A.T @ Q)
+  Q, _ = qr_normalizer(A @ Q)
+  Q, _ = qr_normalizer(A @ Q)
+  Q, _ = qr_normalizer(A @ Q)
+  B = Q.T @ M
+  B = Q.T @ M
+  B = Q.T @ M
+  U = Q @ Uhat
+  U = Q @ Uhat
+  U = Q @ Uhat
+SlowFast PCA: 32 components keep 48.8% of variance (fit on 44,860 clips)
+train: 539,651 clip rows built in 15s
+val: 115,940 clip rows built in 4s
+test: 115,298 clip rows built in 4s
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR C=0.001: held-out query AUC 88.23  (5s)
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR C=0.01: held-out query AUC 88.20  (5s)
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR C=0.1: held-out query AUC 88.20  (4s)
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR C=1.0: held-out query AUC 88.20  (4s)
+LR best C: 0.001
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR out-of-fold 1/5 done
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR out-of-fold 2/5 done
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR out-of-fold 3/5 done
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR out-of-fold 4/5 done
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+LR out-of-fold 5/5 done
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  raw_prediction = X @ weights + intercept
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+  ret = a @ b
+GB out-of-fold 1/5 done (428 trees)
+GB out-of-fold 2/5 done (205 trees)
+GB out-of-fold 3/5 done (189 trees)
+GB out-of-fold 4/5 done (329 trees)
+GB out-of-fold 5/5 done (230 trees)
+GB final model: 252 trees
+clip-level cosine: {'train': {'query_AUC': 84.58, 'clip_AP': 62.95}, 'val': {'query_AUC': 84.95, 'clip_AP': 61.98}, 'test': {'query_AUC': 84.94, 'clip_AP': 60.25}}
+clip-level logreg: {'train': {'query_AUC': 88.52, 'clip_AP': 76.37}, 'val': {'query_AUC': 89.08, 'clip_AP': 75.48}, 'test': {'query_AUC': 88.79, 'clip_AP': 73.86}}
+clip-level boosting: {'train': {'query_AUC': 89.35, 'clip_AP': 79.72}, 'val': {'query_AUC': 89.91, 'clip_AP': 79.43}, 'test': {'query_AUC': 89.81, 'clip_AP': 78.5}}
+
+######## logreg
+{'k_smooth': 1, 'gap': 0, 'scoring': 'contrast'}  mAP=29.45  R1@0.5=35.25
+{'k_smooth': 1, 'gap': 0, 'scoring': 'mean'}  mAP=12.75  R1@0.5=12.05
+{'k_smooth': 1, 'gap': 1, 'scoring': 'contrast'}  mAP=30.87  R1@0.5=36.60
+{'k_smooth': 1, 'gap': 1, 'scoring': 'mean'}  mAP=16.09  R1@0.5=15.90
+{'k_smooth': 1, 'gap': 2, 'scoring': 'contrast'}  mAP=31.36  R1@0.5=37.65
+{'k_smooth': 1, 'gap': 2, 'scoring': 'mean'}  mAP=17.79  R1@0.5=18.65
+{'k_smooth': 3, 'gap': 0, 'scoring': 'contrast'}  mAP=30.07  R1@0.5=37.50
+{'k_smooth': 3, 'gap': 0, 'scoring': 'mean'}  mAP=16.33  R1@0.5=15.30
+{'k_smooth': 3, 'gap': 1, 'scoring': 'contrast'}  mAP=30.19  R1@0.5=37.75
+{'k_smooth': 3, 'gap': 1, 'scoring': 'mean'}  mAP=16.95  R1@0.5=16.25
+{'k_smooth': 3, 'gap': 2, 'scoring': 'contrast'}  mAP=30.13  R1@0.5=37.75
+{'k_smooth': 3, 'gap': 2, 'scoring': 'mean'}  mAP=17.32  R1@0.5=16.85
+{'k_smooth': 5, 'gap': 0, 'scoring': 'contrast'}  mAP=28.55  R1@0.5=34.05
+{'k_smooth': 5, 'gap': 0, 'scoring': 'mean'}  mAP=16.56  R1@0.5=14.15
+{'k_smooth': 5, 'gap': 1, 'scoring': 'contrast'}  mAP=28.65  R1@0.5=34.05
+{'k_smooth': 5, 'gap': 1, 'scoring': 'mean'}  mAP=16.99  R1@0.5=14.50
+{'k_smooth': 5, 'gap': 2, 'scoring': 'contrast'}  mAP=28.59  R1@0.5=34.00
+{'k_smooth': 5, 'gap': 2, 'scoring': 'mean'}  mAP=17.17  R1@0.5=14.80
+best grouping config (by train mAP): {'k_smooth': 1, 'gap': 2, 'scoring': 'contrast'}
+
+== val ==
+  MR-full-R1@0.5         37.94
+  MR-full-R1@0.7         24.39
+  MR-full-mAP            29.61
+  MR-full-mAP@0.5        46.28
+  MR-full-mAP@0.75       30.15
+  MR-long-mAP            39.72
+  MR-middle-mAP          27.66
+  MR-short-mAP           5.22
+  HL-min-Fair-mAP        77.11
+  HL-min-Fair-Hit1       83.48
+  HL-min-Good-mAP        65.83
+  HL-min-Good-Hit1       80.71
+  HL-min-VeryGood-mAP    40.39
+  HL-min-VeryGood-Hit1   67.23
+
+== test ==
+  MR-full-R1@0.5         36.71
+  MR-full-R1@0.7         22.7
+  MR-full-mAP            29.74
+  MR-full-mAP@0.5        46.27
+  MR-full-mAP@0.75       30.11
+  MR-long-mAP            41.02
+  MR-middle-mAP          26.55
+  MR-short-mAP           5.27
+  HL-min-Fair-mAP        77.11
+  HL-min-Fair-Hit1       83.4
+  HL-min-Good-mAP        65.76
+  HL-min-Good-Hit1       80.54
+  HL-min-VeryGood-mAP    40.08
+  HL-min-VeryGood-Hit1   66.6
+
+######## boosting
+{'k_smooth': 1, 'gap': 0, 'scoring': 'contrast'}  mAP=34.38  R1@0.5=48.05
+{'k_smooth': 1, 'gap': 0, 'scoring': 'mean'}  mAP=18.36  R1@0.5=23.15
+{'k_smooth': 1, 'gap': 1, 'scoring': 'contrast'}  mAP=34.85  R1@0.5=48.35
+{'k_smooth': 1, 'gap': 1, 'scoring': 'mean'}  mAP=20.37  R1@0.5=26.10
+{'k_smooth': 1, 'gap': 2, 'scoring': 'contrast'}  mAP=34.98  R1@0.5=48.45
+{'k_smooth': 1, 'gap': 2, 'scoring': 'mean'}  mAP=21.55  R1@0.5=27.85
+{'k_smooth': 3, 'gap': 0, 'scoring': 'contrast'}  mAP=33.14  R1@0.5=47.05
+{'k_smooth': 3, 'gap': 0, 'scoring': 'mean'}  mAP=20.16  R1@0.5=25.60
+{'k_smooth': 3, 'gap': 1, 'scoring': 'contrast'}  mAP=33.17  R1@0.5=47.10
+{'k_smooth': 3, 'gap': 1, 'scoring': 'mean'}  mAP=20.45  R1@0.5=25.75
+{'k_smooth': 3, 'gap': 2, 'scoring': 'contrast'}  mAP=33.15  R1@0.5=47.10
+{'k_smooth': 3, 'gap': 2, 'scoring': 'mean'}  mAP=20.68  R1@0.5=26.05
+{'k_smooth': 5, 'gap': 0, 'scoring': 'contrast'}  mAP=29.90  R1@0.5=40.25
+{'k_smooth': 5, 'gap': 0, 'scoring': 'mean'}  mAP=18.74  R1@0.5=19.40
+{'k_smooth': 5, 'gap': 1, 'scoring': 'contrast'}  mAP=29.92  R1@0.5=40.20
+{'k_smooth': 5, 'gap': 1, 'scoring': 'mean'}  mAP=18.97  R1@0.5=19.55
+{'k_smooth': 5, 'gap': 2, 'scoring': 'contrast'}  mAP=29.90  R1@0.5=40.15
+{'k_smooth': 5, 'gap': 2, 'scoring': 'mean'}  mAP=19.10  R1@0.5=19.70
+best grouping config (by train mAP): {'k_smooth': 1, 'gap': 2, 'scoring': 'contrast'}
+
+== val ==
+  MR-full-R1@0.5         49.81
+  MR-full-R1@0.7         31.68
+  MR-full-mAP            33.85
+  MR-full-mAP@0.5        53.15
+  MR-full-mAP@0.75       34.81
+  MR-long-mAP            40.69
+  MR-middle-mAP          34.66
+  MR-short-mAP           5.13
+  HL-min-Fair-mAP        78.72
+  HL-min-Fair-Hit1       84.0
+  HL-min-Good-mAP        67.01
+  HL-min-Good-Hit1       81.42
+  HL-min-VeryGood-mAP    41.01
+  HL-min-VeryGood-Hit1   68.06
+
+== test ==
+  MR-full-R1@0.5         47.67
+  MR-full-R1@0.7         29.05
+  MR-full-mAP            33.57
+  MR-full-mAP@0.5        52.43
+  MR-full-mAP@0.75       34.09
+  MR-long-mAP            40.42
+  MR-middle-mAP          33.96
+  MR-short-mAP           5.13
+  HL-min-Fair-mAP        79.0
+  HL-min-Fair-Hit1       83.85
+  HL-min-Good-mAP        67.24
+  HL-min-Good-Hit1       81.52
+  HL-min-VeryGood-mAP    40.84
+  HL-min-VeryGood-Hit1   67.77

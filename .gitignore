@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Official Moment-DETR repo, dataset and 8 GB feature archive (download them, see README)
+moment_detr-main/
+moment_detr-main.zip
+moment_detr_features.tar.gz
+features/
+
+# Built features, fitted models and checkpoints (recreated by the scripts)
+cache/
+*.pt
+*.ckpt
+*.joblib
+*.npz
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/

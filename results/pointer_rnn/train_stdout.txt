@@ -1,0 +1,56 @@
+loaded features in 22s; device mps
+parameters: 4,269,056
+epoch  1  loss  15.843  val R1@0.5 12.13  mAP  6.49  43s train / 51s total  *best*
+epoch  2  loss  13.296  val R1@0.5 25.42  mAP 13.54  43s train / 51s total  *best*
+epoch  3  loss  11.369  val R1@0.5 36.06  mAP 20.02  42s train / 50s total  *best*
+epoch  4  loss   9.870  val R1@0.5 47.87  mAP 28.17  42s train / 50s total  *best*
+epoch  5  loss   8.735  val R1@0.5 49.16  mAP 29.67  42s train / 50s total  *best*
+epoch  6  loss   7.854  val R1@0.5 53.61  mAP 32.83  42s train / 50s total  *best*
+epoch  7  loss   7.075  val R1@0.5 54.52  mAP 34.20  42s train / 49s total  *best*
+epoch  8  loss   6.433  val R1@0.5 53.68  mAP 32.61  42s train / 49s total
+epoch  9  loss   5.752  val R1@0.5 52.97  mAP 32.34  42s train / 51s total
+epoch 10  loss   5.145  val R1@0.5 54.26  mAP 32.37  44s train / 54s total
+epoch 11  loss   4.561  val R1@0.5 52.71  mAP 32.42  42s train / 50s total
+epoch 12  loss   4.065  val R1@0.5 53.23  mAP 32.31  42s train / 49s total
+epoch 13  loss   3.650  val R1@0.5 51.35  mAP 31.43  42s train / 49s total
+epoch 14  loss   3.218  val R1@0.5 50.45  mAP 30.49  42s train / 49s total
+epoch 15  loss   2.850  val R1@0.5 49.94  mAP 30.01  41s train / 49s total
+epoch 16  loss   2.585  val R1@0.5 50.32  mAP 30.61  42s train / 49s total
+epoch 17  loss   2.296  val R1@0.5 47.94  mAP 28.93  42s train / 50s total
+epoch 18  loss   2.067  val R1@0.5 47.74  mAP 28.69  42s train / 49s total
+epoch 19  loss   1.894  val R1@0.5 47.16  mAP 28.75  41s train / 49s total
+epoch 20  loss   1.712  val R1@0.5 49.42  mAP 29.43  41s train / 49s total
+epoch 21  loss   1.570  val R1@0.5 46.65  mAP 28.35  41s train / 49s total
+epoch 22  loss   1.439  val R1@0.5 46.52  mAP 28.48  41s train / 49s total
+epoch 23  loss   1.344  val R1@0.5 49.42  mAP 29.32  41s train / 49s total
+epoch 24  loss   1.264  val R1@0.5 48.65  mAP 28.87  41s train / 49s total
+epoch 25  loss   1.144  val R1@0.5 48.71  mAP 29.51  42s train / 49s total
+epoch 26  loss   1.068  val R1@0.5 48.65  mAP 29.39  42s train / 50s total
+epoch 27  loss   1.029  val R1@0.5 47.87  mAP 29.42  42s train / 50s total
+epoch 28  loss   0.979  val R1@0.5 45.94  mAP 28.38  42s train / 50s total
+epoch 29  loss   0.886  val R1@0.5 48.45  mAP 29.05  45s train / 54s total
+epoch 30  loss   0.857  val R1@0.5 48.71  mAP 29.67  43s train / 51s total
+epoch 31  loss   0.780  val R1@0.5 46.45  mAP 28.23  42s train / 50s total
+epoch 32  loss   0.769  val R1@0.5 48.06  mAP 29.22  42s train / 50s total
+epoch 33  loss   0.744  val R1@0.5 48.65  mAP 29.68  42s train / 50s total
+epoch 34  loss   0.731  val R1@0.5 46.97  mAP 28.73  42s train / 50s total
+epoch 35  loss   0.672  val R1@0.5 47.35  mAP 28.31  42s train / 50s total
+epoch 36  loss   0.649  val R1@0.5 49.16  mAP 29.56  42s train / 51s total
+epoch 37  loss   0.623  val R1@0.5 46.32  mAP 29.45  43s train / 51s total
+epoch 38  loss   0.584  val R1@0.5 47.81  mAP 29.01  42s train / 50s total
+epoch 39  loss   0.564  val R1@0.5 48.00  mAP 29.35  43s train / 51s total
+epoch 40  loss   0.582  val R1@0.5 46.97  mAP 29.47  43s train / 51s total
+epoch 41  loss   0.554  val R1@0.5 48.97  mAP 29.06  43s train / 51s total
+epoch 42  loss   0.515  val R1@0.5 49.42  mAP 29.50  42s train / 50s total
+epoch 43  loss   0.501  val R1@0.5 51.87  mAP 30.26  45s train / 54s total
+epoch 44  loss   0.481  val R1@0.5 48.77  mAP 29.11  44s train / 52s total
+epoch 45  loss   0.464  val R1@0.5 47.55  mAP 30.11  42s train / 51s total
+epoch 46  loss   0.443  val R1@0.5 49.42  mAP 30.18  42s train / 51s total
+epoch 47  loss   0.459  val R1@0.5 49.35  mAP 29.52  43s train / 51s total
+epoch 48  loss   0.437  val R1@0.5 48.32  mAP 29.94  42s train / 50s total
+epoch 49  loss   0.419  val R1@0.5 49.81  mAP 29.79  42s train / 51s total
+epoch 50  loss   0.426  val R1@0.5 48.71  mAP 30.15  42s train / 50s total
+
+best checkpoint: epoch 7 (val R1@0.5 54.52)
+== val ==  MR-full-R1@0.5 54.52  MR-full-R1@0.7 40.45  MR-full-mAP 34.2  MR-full-mAP@0.5 47.36  MR-full-mAP@0.75 34.19  MR-long-mAP 41.16  MR-middle-mAP 35.64  MR-short-mAP 3.83
+== test ==  MR-full-R1@0.5 54.99  MR-full-R1@0.7 39.62  MR-full-mAP 33.34  MR-full-mAP@0.5 47.73  MR-full-mAP@0.75 33.09  MR-long-mAP 38.91  MR-middle-mAP 34.19  MR-short-mAP 4.12

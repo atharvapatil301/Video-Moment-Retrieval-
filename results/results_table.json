@@ -1,0 +1,301 @@
+{
+  "val": {
+    "CLIP baseline": {
+      "all": {
+        "MR-full-R1@0.5": 24.19,
+        "MR-full-R1@0.7": 14.45,
+        "MR-full-mAP@0.5": 39.1,
+        "MR-full-mAP@0.75": 24.65,
+        "MR-full-mAP": 24.46,
+        "n": 1550
+      },
+      "single": {
+        "MR-full-R1@0.5": 27.84,
+        "MR-full-R1@0.7": 18.24,
+        "MR-full-mAP@0.5": 48.15,
+        "MR-full-mAP@0.75": 32.65,
+        "MR-full-mAP": 31.77,
+        "n": 1020
+      },
+      "multi": {
+        "MR-full-R1@0.5": 17.17,
+        "MR-full-R1@0.7": 7.17,
+        "MR-full-mAP@0.5": 21.69,
+        "MR-full-mAP@0.75": 9.28,
+        "MR-full-mAP": 10.39,
+        "n": 530
+      }
+    },
+    "Logistic regression": {
+      "all": {
+        "MR-full-R1@0.5": 37.94,
+        "MR-full-R1@0.7": 24.39,
+        "MR-full-mAP@0.5": 46.28,
+        "MR-full-mAP@0.75": 30.15,
+        "MR-full-mAP": 29.61,
+        "n": 1550
+      },
+      "single": {
+        "MR-full-R1@0.5": 40.29,
+        "MR-full-R1@0.7": 28.63,
+        "MR-full-mAP@0.5": 56.07,
+        "MR-full-mAP@0.75": 39.0,
+        "MR-full-mAP": 37.55,
+        "n": 1020
+      },
+      "multi": {
+        "MR-full-R1@0.5": 33.4,
+        "MR-full-R1@0.7": 16.23,
+        "MR-full-mAP@0.5": 27.43,
+        "MR-full-mAP@0.75": 13.12,
+        "MR-full-mAP": 14.32,
+        "n": 530
+      }
+    },
+    "Boosting": {
+      "all": {
+        "MR-full-R1@0.5": 49.81,
+        "MR-full-R1@0.7": 31.68,
+        "MR-full-mAP@0.5": 53.15,
+        "MR-full-mAP@0.75": 34.81,
+        "MR-full-mAP": 33.85,
+        "n": 1550
+      },
+      "single": {
+        "MR-full-R1@0.5": 54.71,
+        "MR-full-R1@0.7": 37.84,
+        "MR-full-mAP@0.5": 65.5,
+        "MR-full-mAP@0.75": 45.12,
+        "MR-full-mAP": 43.34,
+        "n": 1020
+      },
+      "multi": {
+        "MR-full-R1@0.5": 40.38,
+        "MR-full-R1@0.7": 19.81,
+        "MR-full-mAP@0.5": 29.39,
+        "MR-full-mAP@0.75": 14.95,
+        "MR-full-mAP": 15.6,
+        "n": 530
+      }
+    },
+    "Pointer RNN": {
+      "all": {
+        "MR-full-R1@0.5": 54.52,
+        "MR-full-R1@0.7": 40.45,
+        "MR-full-mAP@0.5": 47.36,
+        "MR-full-mAP@0.75": 34.19,
+        "MR-full-mAP": 34.2,
+        "n": 1550
+      },
+      "single": {
+        "MR-full-R1@0.5": 59.22,
+        "MR-full-R1@0.7": 46.37,
+        "MR-full-mAP@0.5": 60.52,
+        "MR-full-mAP@0.75": 45.0,
+        "MR-full-mAP": 44.75,
+        "n": 1020
+      },
+      "multi": {
+        "MR-full-R1@0.5": 45.47,
+        "MR-full-R1@0.7": 29.06,
+        "MR-full-mAP@0.5": 22.03,
+        "MR-full-mAP@0.75": 13.37,
+        "MR-full-mAP": 13.9,
+        "n": 530
+      }
+    },
+    "Pointer RNN + proposals": {
+      "all": {
+        "MR-full-R1@0.5": 54.52,
+        "MR-full-R1@0.7": 40.45,
+        "MR-full-mAP@0.5": 58.49,
+        "MR-full-mAP@0.75": 43.27,
+        "MR-full-mAP": 42.57,
+        "n": 1550
+      },
+      "single": {
+        "MR-full-R1@0.5": 59.22,
+        "MR-full-R1@0.7": 46.37,
+        "MR-full-mAP@0.5": 70.05,
+        "MR-full-mAP@0.75": 54.06,
+        "MR-full-mAP": 52.83,
+        "n": 1020
+      },
+      "multi": {
+        "MR-full-R1@0.5": 45.47,
+        "MR-full-R1@0.7": 29.06,
+        "MR-full-mAP@0.5": 36.25,
+        "MR-full-mAP@0.75": 22.51,
+        "MR-full-mAP": 22.83,
+        "n": 530
+      }
+    },
+    "Moment-DETR (repo sample val preds)": {
+      "all": {
+        "MR-full-R1@0.5": 53.94,
+        "MR-full-R1@0.7": 34.84,
+        "MR-full-mAP@0.5": 54.96,
+        "MR-full-mAP@0.75": 31.01,
+        "MR-full-mAP": 32.2,
+        "n": 1550
+      },
+      "single": {
+        "MR-full-R1@0.5": 57.94,
+        "MR-full-R1@0.7": 41.08,
+        "MR-full-mAP@0.5": 66.41,
+        "MR-full-mAP@0.75": 40.85,
+        "MR-full-mAP": 41.19,
+        "n": 1020
+      },
+      "multi": {
+        "MR-full-R1@0.5": 46.23,
+        "MR-full-R1@0.7": 22.83,
+        "MR-full-mAP@0.5": 32.94,
+        "MR-full-mAP@0.75": 12.07,
+        "MR-full-mAP": 14.91,
+        "n": 530
+      }
+    }
+  },
+  "test": {
+    "CLIP baseline": {
+      "all": {
+        "MR-full-R1@0.5": 25.36,
+        "MR-full-R1@0.7": 14.33,
+        "MR-full-mAP@0.5": 40.34,
+        "MR-full-mAP@0.75": 25.78,
+        "MR-full-mAP": 25.46,
+        "n": 1542
+      },
+      "single": {
+        "MR-full-R1@0.5": 29.19,
+        "MR-full-R1@0.7": 18.04,
+        "MR-full-mAP@0.5": 49.06,
+        "MR-full-mAP@0.75": 33.83,
+        "MR-full-mAP": 32.68,
+        "n": 1031
+      },
+      "multi": {
+        "MR-full-R1@0.5": 17.61,
+        "MR-full-R1@0.7": 6.85,
+        "MR-full-mAP@0.5": 22.77,
+        "MR-full-mAP@0.75": 9.55,
+        "MR-full-mAP": 10.88,
+        "n": 511
+      }
+    },
+    "Logistic regression": {
+      "all": {
+        "MR-full-R1@0.5": 36.71,
+        "MR-full-R1@0.7": 22.7,
+        "MR-full-mAP@0.5": 46.27,
+        "MR-full-mAP@0.75": 30.11,
+        "MR-full-mAP": 29.74,
+        "n": 1542
+      },
+      "single": {
+        "MR-full-R1@0.5": 39.57,
+        "MR-full-R1@0.7": 26.58,
+        "MR-full-mAP@0.5": 55.61,
+        "MR-full-mAP@0.75": 38.9,
+        "MR-full-mAP": 37.64,
+        "n": 1031
+      },
+      "multi": {
+        "MR-full-R1@0.5": 30.92,
+        "MR-full-R1@0.7": 14.87,
+        "MR-full-mAP@0.5": 27.44,
+        "MR-full-mAP@0.75": 12.39,
+        "MR-full-mAP": 13.82,
+        "n": 511
+      }
+    },
+    "Boosting": {
+      "all": {
+        "MR-full-R1@0.5": 47.67,
+        "MR-full-R1@0.7": 29.05,
+        "MR-full-mAP@0.5": 52.43,
+        "MR-full-mAP@0.75": 34.09,
+        "MR-full-mAP": 33.57,
+        "n": 1542
+      },
+      "single": {
+        "MR-full-R1@0.5": 52.09,
+        "MR-full-R1@0.7": 34.63,
+        "MR-full-mAP@0.5": 64.15,
+        "MR-full-mAP@0.75": 44.13,
+        "MR-full-mAP": 42.89,
+        "n": 1031
+      },
+      "multi": {
+        "MR-full-R1@0.5": 38.75,
+        "MR-full-R1@0.7": 17.81,
+        "MR-full-mAP@0.5": 28.79,
+        "MR-full-mAP@0.75": 13.84,
+        "MR-full-mAP": 14.78,
+        "n": 511
+      }
+    },
+    "Pointer RNN": {
+      "all": {
+        "MR-full-R1@0.5": 54.99,
+        "MR-full-R1@0.7": 39.62,
+        "MR-full-mAP@0.5": 47.73,
+        "MR-full-mAP@0.75": 33.09,
+        "MR-full-mAP": 33.34,
+        "n": 1542
+      },
+      "single": {
+        "MR-full-R1@0.5": 59.55,
+        "MR-full-R1@0.7": 46.27,
+        "MR-full-mAP@0.5": 60.43,
+        "MR-full-mAP@0.75": 43.7,
+        "MR-full-mAP": 43.56,
+        "n": 1031
+      },
+      "multi": {
+        "MR-full-R1@0.5": 45.79,
+        "MR-full-R1@0.7": 26.22,
+        "MR-full-mAP@0.5": 22.13,
+        "MR-full-mAP@0.75": 11.67,
+        "MR-full-mAP": 12.73,
+        "n": 511
+      }
+    },
+    "Pointer RNN + proposals": {
+      "all": {
+        "MR-full-R1@0.5": 54.99,
+        "MR-full-R1@0.7": 39.62,
+        "MR-full-mAP@0.5": 59.17,
+        "MR-full-mAP@0.75": 43.09,
+        "MR-full-mAP": 42.52,
+        "n": 1542
+      },
+      "single": {
+        "MR-full-R1@0.5": 59.55,
+        "MR-full-R1@0.7": 46.27,
+        "MR-full-mAP@0.5": 70.4,
+        "MR-full-mAP@0.75": 54.05,
+        "MR-full-mAP": 52.71,
+        "n": 1031
+      },
+      "multi": {
+        "MR-full-R1@0.5": 45.79,
+        "MR-full-R1@0.7": 26.22,
+        "MR-full-mAP@0.5": 36.52,
+        "MR-full-mAP@0.75": 20.98,
+        "MR-full-mAP": 21.95,
+        "n": 511
+      }
+    },
+    "Moment-DETR (paper, avg of 5 runs)": {
+      "all": {
+        "MR-full-R1@0.5": 52.89,
+        "MR-full-R1@0.7": 33.02,
+        "MR-full-mAP@0.5": 54.82,
+        "MR-full-mAP@0.75": 29.4,
+        "MR-full-mAP": 30.73
+      }
+    }
+  }
+}

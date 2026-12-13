@@ -1,0 +1,14 @@
+{
+  "epoch": 7,
+  "n_queries": 2000,
+  "greedy": {
+    "MR-full-R1@0.5": 78.45,
+    "MR-full-R1@0.7": 66.6,
+    "MR-full-mAP": 57.49
+  },
+  "proposals": {
+    "MR-full-R1@0.5": 78.45,
+    "MR-full-R1@0.7": 66.6,
+    "MR-full-mAP": 65.54
+  }
+}
