@@ -21,13 +21,13 @@ All numbers come from the official QVHighlights evaluation script. Every setting
 | CLIP baseline | 25.36 | 14.33 | 40.34 | 25.78 | 25.46 |
 | Logistic regression | 36.71 | 22.70 | 46.27 | 30.11 | 29.74 |
 | Boosting | 47.67 | 29.05 | 52.43 | 34.09 | 33.57 |
-| Pointer RNN, greedy | 54.99 | 39.62 | 47.73 | 33.09 | 33.34 |
-| **Pointer RNN + proposals** | **54.99** | **39.62** | **59.17** | **43.09** | **42.52** |
+| Pointer RNN, greedy (5 runs) | 54.15 ±0.9 | 39.14 ±0.7 | 46.73 ±0.8 | 32.57 ±0.7 | 32.86 ±0.6 |
+| **Pointer RNN + proposals (5 runs)** | **54.15 ±0.9** | **39.14 ±0.7** | **58.24 ±0.7** | **42.28 ±0.7** | **41.87 ±0.5** |
 | CLIP, paper [1] | 16.88 | 5.19 | 18.11 | 7.00 | 7.67 |
 | Moment-DETR, paper [1] (5 runs) | 52.89 ±2.3 | 33.02 ±1.7 | 54.82 ±1.7 | 29.40 ±1.7 | 30.73 ±1.4 |
 | Moment-DETR + ASR pretraining, paper [1] | 59.78 | 40.33 | 60.51 | 35.36 | 36.14 |
 
-My numbers come from single runs with seed 0. The pointer RNN matches Moment-DETR on R1@0.5 (the lead is inside the paper's run-to-run spread) and beats it on R1@0.7 and mAP. Validation results and a breakdown into single-moment and multi-moment queries are in [results/results_table.md](results/results_table.md).
+Like the paper, the pointer RNN rows are the mean ± standard deviation over 5 runs with seeds 0 to 4. Runs 1 to 3 are single runs. The pointer RNN matches Moment-DETR on R1@0.5 (its 1.3 point lead is inside the paper's ±2.3 spread), clearly beats it on R1@0.7 (+6.1) and on mAP with proposals (+11.1), and varies less between seeds on every metric. Greedy decoding alone is behind on mAP@0.5 because it returns too few windows. Per-seed numbers are in [results/pointer_rnn_seeds/summary.md](results/pointer_rnn_seeds/summary.md). Validation results and a breakdown into single-moment and multi-moment queries are in [results/results_table.md](results/results_table.md).
 
 ## The pointer RNN
 
@@ -41,7 +41,7 @@ The model follows the encoder decoder recipe of Show and Tell [2], but its decod
 4. A GRUCell decoder (512) starts from the mean of the memory. At each step it scores every slot with Bahdanau attention [4], `v^T tanh(W1 h_j + W2 s_k)`, and a softmax picks one. This is the pointer network idea [3].
 5. The chosen slot's vector is fed back as the next input. The output alternates start, end, start, end and finishes at STOP, for example `[5, 8, 20, 22, STOP]`.
 
-Training uses the sum of cross-entropy over decoder steps with teacher forcing, AdamW (learning rate 1e-4, weight decay 1e-4), batch 32, gradient clipping 1.0, dropout 0.1 and up to 50 epochs. The best checkpoint was epoch 7, after which the model overfits. Greedy decoding enforces end >= start and puts each new start after the previous end. The proposals mode keeps the greedy windows on top and adds extra first-step candidates up to 10 windows, so R1 does not change. The model has 4.27M parameters.
+Training uses the sum of cross-entropy over decoder steps with teacher forcing, AdamW (learning rate 1e-4, weight decay 1e-4), batch 32, gradient clipping 1.0, dropout 0.1 and up to 50 epochs. The best checkpoint was epoch 7 in all five seeds, after which the model overfits. Greedy decoding enforces end >= start and puts each new start after the previous end. The proposals mode keeps the greedy windows on top and adds extra first-step candidates up to 10 windows, so R1 does not change. The model has 4.27M parameters.
 
 ## Repository layout
 
@@ -57,8 +57,10 @@ repo/
 │   ├── classical.py          runs 2 and 3 (logistic regression and boosting)
 │   ├── models/pointer_rnn.py runs 4 and 5 (model, greedy decoding, proposals)
 │   ├── train_pointer.py      trains and evaluates the pointer RNN
+│   ├── seed_summary.py       mean ± std of the pointer RNN over 5 seeds
 │   └── results_table.py      builds results/results_table.md
 └── results/                  predictions (*_preds.jsonl) and metrics for every run
+    └── pointer_rnn_seeds/    seeds 1 to 4 and the 5-seed summary (seed 0 is pointer_rnn/)
 ```
 
 Two large folders are **not part of this repo**. You set them up yourself, next to `repo/`:
@@ -82,7 +84,7 @@ Run every command from the workspace folder that contains `repo/`.
 0. Make a workspace folder and clone this repo into it under the name `repo`. The folder must be called `repo`, because the scripts import each other as `repo.src.*`.
    ```
    mkdir workspace && cd workspace
-   git clone <this-repo-url> repo
+   git clone https://github.com/atharvapatil301/Video-Moment-Retrieval-.git repo
    ```
 1. Clone the official Moment-DETR repo next to `repo/`. It holds the QVHighlights annotations and the official evaluation script.
    ```
@@ -111,6 +113,8 @@ The scripts import each other as `repo.src.*`, so run them as modules from the f
 | Run 4, train the pointer RNN | `python -m repo.src.train_pointer` | about 42 minutes |
 | Run 5, evaluate with proposals | `python -m repo.src.train_pointer --eval_only --proposals` | about 1 minute |
 | Results table | `python -m repo.src.results_table` | under 1 minute |
+| Seeds 1 to 4 (repeat for each N) | `python -m repo.src.train_pointer --seed_run --seed N` | about 45 minutes each |
+| 5-seed mean ± std | `python -m repo.src.seed_summary` | under 1 minute |
 
 Use the virtual environment's Python (`.venv/bin/python`). Each script writes its predictions and metrics to `results/<run>/`. `--eval_only` on its own reevaluates the saved checkpoint with greedy decoding.
 

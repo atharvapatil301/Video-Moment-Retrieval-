@@ -1,0 +1,274 @@
+loaded features in 21s; device mps
+parameters: 4,269,056
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  1  loss  15.831  val R1@0.5  9.42  mAP  5.46  42s train / 50s total  *best*
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  2  loss  13.356  val R1@0.5 23.55  mAP 12.91  41s train / 49s total  *best*
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  3  loss  11.405  val R1@0.5 35.94  mAP 20.81  41s train / 49s total  *best*
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  4  loss   9.927  val R1@0.5 45.81  mAP 26.53  41s train / 49s total  *best*
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  5  loss   8.755  val R1@0.5 50.97  mAP 30.78  41s train / 49s total  *best*
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  6  loss   7.883  val R1@0.5 52.52  mAP 32.17  41s train / 49s total  *best*
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  7  loss   7.140  val R1@0.5 55.48  mAP 33.29  42s train / 50s total  *best*
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  8  loss   6.426  val R1@0.5 52.97  mAP 32.81  43s train / 51s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch  9  loss   5.791  val R1@0.5 53.29  mAP 32.77  42s train / 51s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 10  loss   5.185  val R1@0.5 51.23  mAP 31.55  43s train / 51s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 11  loss   4.664  val R1@0.5 53.55  mAP 32.02  42s train / 52s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 12  loss   4.159  val R1@0.5 52.19  mAP 31.12  41s train / 50s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 13  loss   3.720  val R1@0.5 49.42  mAP 30.17  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 14  loss   3.298  val R1@0.5 50.13  mAP 30.65  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 15  loss   2.949  val R1@0.5 49.55  mAP 29.32  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 16  loss   2.625  val R1@0.5 47.81  mAP 29.20  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 17  loss   2.345  val R1@0.5 47.81  mAP 28.91  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 18  loss   2.137  val R1@0.5 46.26  mAP 28.82  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 19  loss   1.922  val R1@0.5 46.58  mAP 29.72  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 20  loss   1.730  val R1@0.5 48.65  mAP 29.74  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 21  loss   1.615  val R1@0.5 47.94  mAP 29.50  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 22  loss   1.464  val R1@0.5 50.52  mAP 29.89  41s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 23  loss   1.364  val R1@0.5 48.84  mAP 29.17  41s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 24  loss   1.233  val R1@0.5 49.35  mAP 30.12  41s train / 50s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 25  loss   1.170  val R1@0.5 49.03  mAP 29.16  41s train / 51s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 26  loss   1.086  val R1@0.5 46.13  mAP 28.45  43s train / 52s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 27  loss   1.030  val R1@0.5 47.68  mAP 29.22  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 28  loss   0.945  val R1@0.5 47.48  mAP 29.35  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 29  loss   0.915  val R1@0.5 48.00  mAP 29.92  42s train / 53s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 30  loss   0.868  val R1@0.5 48.32  mAP 29.30  42s train / 50s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 31  loss   0.824  val R1@0.5 49.68  mAP 30.03  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 32  loss   0.770  val R1@0.5 46.71  mAP 28.71  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 33  loss   0.742  val R1@0.5 47.35  mAP 28.19  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 34  loss   0.737  val R1@0.5 46.97  mAP 28.41  41s train / 50s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 35  loss   0.689  val R1@0.5 49.81  mAP 29.91  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 36  loss   0.663  val R1@0.5 46.90  mAP 28.75  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 37  loss   0.624  val R1@0.5 49.81  mAP 30.32  43s train / 51s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 38  loss   0.596  val R1@0.5 49.03  mAP 30.68  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 39  loss   0.572  val R1@0.5 46.71  mAP 29.02  41s train / 49s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 40  loss   0.572  val R1@0.5 49.35  mAP 29.85  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 41  loss   0.539  val R1@0.5 48.39  mAP 30.69  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 42  loss   0.511  val R1@0.5 49.16  mAP 28.73  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 43  loss   0.520  val R1@0.5 48.00  mAP 29.98  40s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 44  loss   0.479  val R1@0.5 50.65  mAP 30.65  41s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 45  loss   0.480  val R1@0.5 47.61  mAP 29.64  41s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 46  loss   0.445  val R1@0.5 48.58  mAP 29.36  41s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 47  loss   0.475  val R1@0.5 49.68  mAP 30.33  41s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 48  loss   0.443  val R1@0.5 49.48  mAP 30.37  41s train / 48s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 49  loss   0.416  val R1@0.5 50.13  mAP 29.16  42s train / 51s total
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+epoch 50  loss   0.415  val R1@0.5 49.10  mAP 29.89  42s train / 50s total
+
+best checkpoint: epoch 7 (val R1@0.5 55.48)
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+== val ==  MR-full-R1@0.5 55.48  MR-full-R1@0.7 40.9  MR-full-mAP 33.29  MR-full-mAP@0.5 46.18  MR-full-mAP@0.75 33.17  MR-long-mAP 38.59  MR-middle-mAP 35.97  MR-short-mAP 3.74
+short: [0, 10], 398/1542=25.81 examples.
+middle: [10, 30], 950/1542=61.61 examples.
+long: [30, 150], 574/1542=37.22 examples.
+full: [0, 150], 1542/1542=100.00 examples.
+== test ==  MR-full-R1@0.5 53.37  MR-full-R1@0.7 38.78  MR-full-mAP 32.56  MR-full-mAP@0.5 45.98  MR-full-mAP@0.75 32.08  MR-long-mAP 38.16  MR-middle-mAP 33.31  MR-short-mAP 3.53
+short: [0, 10], 429/1550=27.68 examples.
+middle: [10, 30], 957/1550=61.74 examples.
+long: [30, 150], 574/1550=37.03 examples.
+full: [0, 150], 1550/1550=100.00 examples.
+== val ==  MR-full-R1@0.5 55.48  MR-full-R1@0.7 40.9  MR-full-mAP 42.38  MR-full-mAP@0.5 57.98  MR-full-mAP@0.75 42.88  MR-long-mAP 47.69  MR-middle-mAP 45.38  MR-short-mAP 8.15
+short: [0, 10], 398/1542=25.81 examples.
+middle: [10, 30], 950/1542=61.61 examples.
+long: [30, 150], 574/1542=37.22 examples.
+full: [0, 150], 1542/1542=100.00 examples.
+== test ==  MR-full-R1@0.5 53.37  MR-full-R1@0.7 38.78  MR-full-mAP 42.0  MR-full-mAP@0.5 57.75  MR-full-mAP@0.75 42.43  MR-long-mAP 47.08  MR-middle-mAP 43.83  MR-short-mAP 7.75

@@ -227,6 +227,8 @@ def train(args, device):
     model.load_state_dict(ckpt["model"])
     print(f"\nbest checkpoint: epoch {ckpt['epoch']} (val R1@0.5 {best})")
     write_eval(model, anns, items, device, OUT, proposals=False)
+    if args.seed_run:  # seed runs also get the proposals evaluation, in a subfolder
+        write_eval(model, anns, items, device, OUT / "proposals", proposals=True)
 
 
 def main():
@@ -242,7 +244,14 @@ def main():
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--dropout", type=float, default=0.1)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--seed_run", action="store_true",
+                   help="write results to results/pointer_rnn_seeds/seed<N>/ and the checkpoint "
+                        "to cache/pointer_rnn_seed<N>.pt, leaving the main run untouched")
     args = p.parse_args()
+    if args.seed_run:
+        global OUT, CKPT
+        OUT = RESULTS_DIR / "pointer_rnn_seeds" / f"seed{args.seed}"
+        CKPT = CACHE_DIR / f"pointer_rnn_seed{args.seed}.pt"
     set_seed(args.seed)
     device = get_device()
     if args.overfit:
