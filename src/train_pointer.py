@@ -35,6 +35,12 @@ warnings.filterwarnings("ignore", message=".*encountered in matmul")  # Accelera
 OUT = RESULTS_DIR / "pointer_rnn"
 CKPT = CACHE_DIR / "pointer_rnn_best.pt"
 STOP, PAD = -1, -100  # STOP is mapped to position T (the extra memory slot) per batch
+SLOWFAST_DIM = 2304  # load_video_feats returns [SlowFast 2304 ; CLIP 512] per clip
+VIDEO_COLS = slice(None)  # --clip_only switches this to the CLIP columns only
+
+
+def v_dim():
+    return 2816 - SLOWFAST_DIM if VIDEO_COLS.start == SLOWFAST_DIM else 2816
 
 
 def set_seed(seed):
@@ -52,7 +58,7 @@ def load_split(anns):
     """Per query: clip features (float16 to save memory), query vector, pointer targets."""
     items = []
     for a in anns:
-        v = load_video_feats(a["vid"])
+        v = load_video_feats(a["vid"])[:, VIDEO_COLS]  # same clips for both feature sets
         n = min(len(v), int(np.ceil(a["duration"] / CLIP_LEN)))
         tgt = []
         for s, e in sorted(a.get("relevant_windows", [])):
@@ -163,10 +169,14 @@ def eval_only(args, device):
     anns = {s: load_annotations(s) for s in ("val", "test")}
     items = {s: load_split(anns[s]) for s in anns}
     ckpt = torch.load(CKPT, map_location=device)
-    model = PointerRNN(dropout=ckpt["args"]["dropout"]).to(device)
+    model = PointerRNN(v_dim=v_dim(), dropout=ckpt["args"]["dropout"]).to(device)
     model.load_state_dict(ckpt["model"])
     print(f"checkpoint epoch {ckpt['epoch']}; proposals={args.proposals}")
-    out = OUT.with_name("pointer_rnn_proposals") if args.proposals else OUT
+    if args.proposals:  # the main run keeps its own folder; other runs use a subfolder
+        out = OUT / "proposals" if (args.clip_only or args.seed_run) else \
+            OUT.with_name("pointer_rnn_proposals")
+    else:
+        out = OUT
     write_eval(model, anns, items, device, out, args.proposals)
 
 
@@ -179,7 +189,7 @@ def overfit(args, device):
     """Sanity check: 32 training examples, no dropout, should reach near-zero loss."""
     anns = load_annotations("train")[:32]
     items = load_split(anns)
-    model = PointerRNN(dropout=0.0).to(device)
+    model = PointerRNN(v_dim=v_dim(), dropout=0.0).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.overfit_lr, weight_decay=1e-4)
     rng = random.Random(args.seed)
     for step in range(1, args.overfit_steps + 1):
@@ -201,7 +211,7 @@ def train(args, device):
     items = {s: load_split(anns[s]) for s in anns}
     print(f"loaded features in {time.time() - t0:.0f}s; device {device}")
 
-    model = PointerRNN(dropout=args.dropout).to(device)
+    model = PointerRNN(v_dim=v_dim(), dropout=args.dropout).to(device)
     print(f"parameters: {sum(p.numel() for p in model.parameters()):,}")
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     rng = random.Random(args.seed)
@@ -227,7 +237,7 @@ def train(args, device):
     model.load_state_dict(ckpt["model"])
     print(f"\nbest checkpoint: epoch {ckpt['epoch']} (val R1@0.5 {best})")
     write_eval(model, anns, items, device, OUT, proposals=False)
-    if args.seed_run:  # seed runs also get the proposals evaluation, in a subfolder
+    if args.seed_run or args.clip_only:  # also evaluate with proposals, in a subfolder
         write_eval(model, anns, items, device, OUT / "proposals", proposals=True)
 
 
@@ -247,11 +257,19 @@ def main():
     p.add_argument("--seed_run", action="store_true",
                    help="write results to results/pointer_rnn_seeds/seed<N>/ and the checkpoint "
                         "to cache/pointer_rnn_seed<N>.pt, leaving the main run untouched")
+    p.add_argument("--clip_only", action="store_true",
+                   help="use only the 512 CLIP numbers per clip (no SlowFast); writes to "
+                        "results/pointer_rnn_cliponly/ and cache/pointer_rnn_cliponly.pt")
     args = p.parse_args()
+    global OUT, CKPT, VIDEO_COLS
+    if args.clip_only:
+        VIDEO_COLS = slice(SLOWFAST_DIM, None)
+        OUT = RESULTS_DIR / "pointer_rnn_cliponly"
+        CKPT = CACHE_DIR / "pointer_rnn_cliponly.pt"
     if args.seed_run:
-        global OUT, CKPT
-        OUT = RESULTS_DIR / "pointer_rnn_seeds" / f"seed{args.seed}"
-        CKPT = CACHE_DIR / f"pointer_rnn_seed{args.seed}.pt"
+        name = "pointer_rnn_cliponly" if args.clip_only else "pointer_rnn"
+        OUT = RESULTS_DIR / f"{name}_seeds" / f"seed{args.seed}"
+        CKPT = CACHE_DIR / f"{name}_seed{args.seed}.pt"
     set_seed(args.seed)
     device = get_device()
     if args.overfit:
