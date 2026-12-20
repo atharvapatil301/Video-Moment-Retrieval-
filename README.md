@@ -43,6 +43,31 @@ The model follows the encoder decoder recipe of Show and Tell [2], but its decod
 
 Training uses the sum of cross-entropy over decoder steps with teacher forcing, AdamW (learning rate 1e-4, weight decay 1e-4), batch 32, gradient clipping 1.0, dropout 0.1 and up to 50 epochs. The best checkpoint was epoch 7 in all five seeds, after which the model overfits. Greedy decoding enforces end >= start and puts each new start after the previous end. The proposals mode keeps the greedy windows on top and adds extra first-step candidates up to 10 windows, so R1 does not change. The model has 4.27M parameters.
 
+## Saving compute with a confidence cascade
+
+SlowFast is the expensive feature. I tested whether it can be skipped for easy queries.
+
+1. Compute the CLIP features of the video, which are cheap and always needed.
+2. Run a pointer RNN trained on CLIP video features only (3.68M parameters).
+3. If its top window score is above a threshold, return its answer and skip SlowFast.
+4. Otherwise run the full SlowFast + CLIP pointer RNN.
+
+The threshold is the median confidence on the validation split, so about half of the queries skip SlowFast. To check whether any gain comes from the CLIP-only path itself or just from combining two models, I also ran a **control** that routes between two full models trained with different seeds. All rows are the mean ± std over 5 seeds (test split).
+
+| Method | R1@0.5 | R1@0.7 | mAP (greedy) | mAP (proposals) |
+|---|---|---|---|---|
+| CLIP-only pointer RNN | 52.36 ±1.3 | 37.29 ±0.7 | 30.40 ±0.7 | 37.57 ±0.7 |
+| Full pointer RNN | 54.15 ±0.9 | 39.14 ±0.7 | 32.86 ±0.6 | 41.87 ±0.5 |
+| **Cascade (CLIP-only, then full)** | **55.37 ±1.1** | **39.91 ±0.9** | **33.18 ±0.8** | **40.93 ±0.6** |
+| Control (full, then full) | 55.24 ±1.0 | 40.39 ±1.1 | 33.82 ±0.9 | 42.49 ±0.7 |
+
+- The cascade skips SlowFast on **49% of test queries** and still matches or beats the full model on R1 and greedy mAP. It loses about 0.9 mAP with proposals.
+- The control gains just as much on R1, so the small accuracy gain comes from combining two models. The real benefit of the cascade is the compute it saves.
+- An oracle check shows the room left. The two models are both right on 38.7% of queries, only the CLIP-only model is right on 13.6%, and only the full model on 15.4%. A perfect router would reach 67.8 R1@0.5, so a better confidence signal could help a lot.
+- The saving is counted in queries. The features here are precomputed, so I did not measure wall-clock time.
+
+Full tables are in [results/cascade/cascade_seeds.md](results/cascade/cascade_seeds.md), and the single-seed sweep over skip rates is in [results/cascade/cascade.md](results/cascade/cascade.md).
+
 ## Repository layout
 
 ```
@@ -58,9 +83,14 @@ repo/
 │   ├── models/pointer_rnn.py runs 4 and 5 (model, greedy decoding, proposals)
 │   ├── train_pointer.py      trains and evaluates the pointer RNN
 │   ├── seed_summary.py       mean ± std of the pointer RNN over 5 seeds
+│   ├── cascade.py            oracle check and skip-rate sweep (seed 0)
+│   ├── cascade_seeds.py      cascade, oracle and control over 5 seeds
 │   └── results_table.py      builds results/results_table.md
 └── results/                  predictions (*_preds.jsonl) and metrics for every run
-    └── pointer_rnn_seeds/    seeds 1 to 4 and the 5-seed summary (seed 0 is pointer_rnn/)
+    ├── pointer_rnn_seeds/    seeds 1 to 4 and the 5-seed summary (seed 0 is pointer_rnn/)
+    ├── pointer_rnn_cliponly/ CLIP-only pointer RNN, seed 0
+    ├── pointer_rnn_cliponly_seeds/  CLIP-only seeds 1 to 4
+    └── cascade/              cascade, oracle and control results
 ```
 
 Two large folders are **not part of this repo**. You set them up yourself, next to `repo/`:
@@ -115,6 +145,10 @@ The scripts import each other as `repo.src.*`, so run them as modules from the f
 | Results table | `python -m repo.src.results_table` | under 1 minute |
 | Seeds 1 to 4 (repeat for each N) | `python -m repo.src.train_pointer --seed_run --seed N` | about 45 minutes each |
 | 5-seed mean ± std | `python -m repo.src.seed_summary` | under 1 minute |
+| CLIP-only pointer RNN | `python -m repo.src.train_pointer --clip_only` | about 42 minutes |
+| CLIP-only seeds 1 to 4 | `python -m repo.src.train_pointer --clip_only --seed_run --seed N` | about 42 minutes each |
+| Cascade sweep and oracle (seed 0) | `python -m repo.src.cascade` | a few minutes |
+| Cascade, oracle and control (5 seeds) | `python -m repo.src.cascade_seeds` | a few minutes |
 
 Use the virtual environment's Python (`.venv/bin/python`). Each script writes its predictions and metrics to `results/<run>/`. `--eval_only` on its own reevaluates the saved checkpoint with greedy decoding.
 
