@@ -18,6 +18,10 @@ cache/
 *.joblib
 *.npz
 
+# Prediction logs written by bentoml serve, and the HERO SlowFast code (cloned, see README)
+/monitoring/
+/third_party/
+
 # OS and editor files
 .DS_Store
 .vscode/

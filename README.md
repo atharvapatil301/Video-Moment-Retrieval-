@@ -64,9 +64,53 @@ The threshold is the median confidence on the validation split, so about half of
 - The cascade skips SlowFast on **49% of test queries** and still matches or beats the full model on R1 and greedy mAP. It loses about 0.9 mAP with proposals.
 - The control gains just as much on R1, so the small accuracy gain comes from combining two models. The real benefit of the cascade is the compute it saves.
 - An oracle check shows the room left. The two models are both right on 38.7% of queries, only the CLIP-only model is right on 13.6%, and only the full model on 15.4%. A perfect router would reach 67.8 R1@0.5, so a better confidence signal could help a lot.
-- The saving is counted in queries. The features here are precomputed, so I did not measure wall-clock time.
+- The saving above is counted in queries, because the benchmark features are precomputed. On a real 150 s video on the M4 GPU, CLIP features take about 0.7 s and SlowFast features about 19 s, so a video whose queries all skip SlowFast is about 25 times faster to process.
+- I also tried routing on the query text. A logistic regression on the CLIP text vector, word count and motion verbs predicted a correct CLIP-only answer far worse than the confidence did (test AUC 59 vs 68), and adding it to the confidence did not raise R1 on val or test. The CLIP-only model has already read the query, so its confidence carries what the words can tell. Details are in [results/cascade/text_router.md](results/cascade/text_router.md).
 
 Full tables are in [results/cascade/cascade_seeds.md](results/cascade/cascade_seeds.md), and the single-seed sweep over skip rates is in [results/cascade/cascade.md](results/cascade/cascade.md).
+
+## Running on your own video
+
+`src/predict_video.py` runs the cascade on any video file. It extracts the features the same way the QVHighlights features were made, so the trained models see new videos the way they saw the benchmark.
+
+- CLIP features come from the official `run_on_video` code in the Moment-DETR repo (CLIP ViT-B/32, one frame every 2 seconds).
+- SlowFast features come from `src/slowfast_features.py`. It reuses the SlowFast network, the original Caffe2 Kinetics weights and the config from the [HERO feature extractor](https://github.com/linjieli222/HERO_Video_Feature_Extractor) that made the dataset features, and rebuilds its preprocessing so it runs without CUDA or detectron2.
+- `--check` extracts both feature types from the example video that ships with Moment-DETR and compares them with that video's dataset features. On the M4 the per-clip cosine similarity is 0.998 for CLIP and 0.9985 for SlowFast, and the full model returns the same window (110 to 122 s) on extracted and on dataset features.
+
+```
+python -m repo.src.predict_video --check
+python -m repo.src.predict_video --video my.mp4 --query "a man throws a ball to his dog" --query "another query"
+```
+
+Each query prints the best moment, which model answered and why, and the ranked candidates. `--mode clip` or `--mode full` forces one model, `--threshold` changes how confident the CLIP-only model must be to skip SlowFast (default 0.150, its median on val), and `--out preds.json` saves the results. The device is picked in the order CUDA, MPS, CPU. Both models are the seed 0 checkpoints. See setup step 5 for the extra downloads.
+
+## Serving: API, web page and monitoring
+
+The cascade is served as a FastAPI app inside a BentoML service, with a Gradio web page as its client.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | device, whether SlowFast is set up, the threshold, videos stored, uptime |
+| `POST /videos` | upload a video (multipart field `file`). CLIP features are computed now, and a `video_id` is returned |
+| `POST /queries` | `{"video_id", "text"}`. The text is encoded, and a `query_id` is returned |
+| `POST /predict` | `{"query_id", "mode", "top_k"}`. Returns the best moment first, then the other ranked candidates, which model answered, its confidence and timings |
+| `GET /metrics`, `/livez`, `/readyz` | added by BentoML: Prometheus metrics and health probes |
+
+- SlowFast features are computed only when a query first needs the full model, then kept for later queries on the same video.
+- Ids travel in the request body, so the per-endpoint request metrics stay one series per endpoint.
+- Besides BentoML's request metrics, `/metrics` has custom ones in `src/serve/metrics.py`: which model answered, the CLIP-only confidence and the threshold, time per stage, SlowFast cache hits, video length and upload outcomes.
+- Every prediction is also written as one JSON line to `monitoring/moment_predictions/data/`, with the confidence, the model that answered, the best window and timings. The query text is not logged.
+- `deploy/monitoring/` starts Prometheus and Grafana with Docker and provisions a dashboard. It shows the share of queries that skipped SlowFast against the 49% seen on the test set, the median CLIP-only confidence against the threshold (a drift signal), time per stage and endpoint, errors, and video lengths against the 150 s training limit.
+
+Run each in its own terminal, from the folder that contains `repo/`:
+
+```
+bentoml serve repo.src.serve.service:MomentRetrieval --port 3000   # API, docs at http://localhost:3000/docs
+python -m repo.src.serve.ui                                        # web page at http://localhost:7860
+cd repo/deploy/monitoring && docker compose up -d                  # Grafana at http://localhost:3001 (admin / admin)
+```
+
+The service runs one worker, because uploaded videos and their features are kept in memory and the models share one GPU.
 
 ## Repository layout
 
@@ -85,12 +129,17 @@ repo/
 │   ├── seed_summary.py       mean ± std of the pointer RNN over 5 seeds
 │   ├── cascade.py            oracle check and skip-rate sweep (seed 0)
 │   ├── cascade_seeds.py      cascade, oracle and control over 5 seeds
+│   ├── text_router.py        tests routing on the query text
+│   ├── predict_video.py      the cascade on your own video, and the feature check
+│   ├── slowfast_features.py  SlowFast features for new videos, as in the dataset
+│   ├── serve/                api.py (FastAPI), service.py (BentoML), core.py, metrics.py, ui.py (Gradio)
 │   └── results_table.py      builds results/results_table.md
+├── deploy/monitoring/        Prometheus and Grafana (docker compose) with the dashboard
 └── results/                  predictions (*_preds.jsonl) and metrics for every run
     ├── pointer_rnn_seeds/    seeds 1 to 4 and the 5-seed summary (seed 0 is pointer_rnn/)
     ├── pointer_rnn_cliponly/ CLIP-only pointer RNN, seed 0
     ├── pointer_rnn_cliponly_seeds/  CLIP-only seeds 1 to 4
-    └── cascade/              cascade, oracle and control results
+    └── cascade/              cascade, oracle, control and text router results
 ```
 
 Two large folders are **not part of this repo**. You set them up yourself, next to `repo/`:
@@ -131,6 +180,22 @@ Run every command from the workspace folder that contains `repo/`.
    ```
    Keep `scipy==1.14.1`. Newer scipy wheels fail to load on recent macOS versions.
 
+Steps 4 and 5 are only needed to run on your own videos or to serve the model.
+
+4. Install the `ffmpeg` program, which decodes videos.
+   ```
+   brew install ffmpeg          # macOS
+   sudo apt install ffmpeg      # Linux
+   ```
+5. Get the feature extractors for new videos. CLIP's own downloader can fail on SSL certificates, so the weights are fetched with curl. The sha256 of the CLIP file must be `40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af`.
+   ```
+   mkdir -p ~/.cache/clip cache/slowfast
+   curl -L -o ~/.cache/clip/ViT-B-32.pt https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt
+   curl -L -o cache/slowfast/SLOWFAST_8x8_R50.pkl https://dl.fbaipublicfiles.com/pyslowfast/model_zoo/kinetics400/SLOWFAST_8x8_R50.pkl
+   git clone https://github.com/linjieli222/HERO_Video_Feature_Extractor.git third_party/hero
+   ```
+   Then train the two models that are served (`python -m repo.src.train_pointer` and `python -m repo.src.train_pointer --clip_only`, see Running), and run `python -m repo.src.predict_video --check` to confirm the features match the dataset.
+
 ## Running
 
 The scripts import each other as `repo.src.*`, so run them as modules from the folder that **contains** `repo/`.
@@ -149,6 +214,12 @@ The scripts import each other as `repo.src.*`, so run them as modules from the f
 | CLIP-only seeds 1 to 4 | `python -m repo.src.train_pointer --clip_only --seed_run --seed N` | about 42 minutes each |
 | Cascade sweep and oracle (seed 0) | `python -m repo.src.cascade` | a few minutes |
 | Cascade, oracle and control (5 seeds) | `python -m repo.src.cascade_seeds` | a few minutes |
+| Text router test | `python -m repo.src.text_router` | about 10 minutes |
+| Check features of new videos | `python -m repo.src.predict_video --check` | under 1 minute |
+| Cascade on your own video | `python -m repo.src.predict_video --video my.mp4 --query "..."` | seconds, about 20 s more for a 150 s video if SlowFast is needed |
+| API with monitoring | `bentoml serve repo.src.serve.service:MomentRetrieval --port 3000` | starts in about 10 s |
+| Web page (API must be running) | `python -m repo.src.serve.ui` | starts in a few seconds |
+| Prometheus and Grafana | `cd repo/deploy/monitoring && docker compose up -d` | needs Docker |
 
 Use the virtual environment's Python (`.venv/bin/python`). Each script writes its predictions and metrics to `results/<run>/`. `--eval_only` on its own reevaluates the saved checkpoint with greedy decoding.
 

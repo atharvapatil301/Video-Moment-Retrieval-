@@ -1,4 +1,4 @@
-# Tested with Python 3.10 on Apple Silicon (MPS) and CPU.
+# Tested with Python 3.10 on Apple Silicon (MPS) and CPU. The serving code also picks CUDA when present.
 # Install: .venv/bin/pip install -r requirements.txt
 
 # used by the code in src/
@@ -8,6 +8,25 @@ scikit-learn==1.7.2
 joblib==1.6.0
 # keep this pin: newer scipy wheels fail to load on recent macOS versions
 scipy==1.14.1
+
+# running on new videos (src/predict_video.py, src/slowfast_features.py)
+# also needs the ffmpeg program: brew install ffmpeg (macOS) or apt install ffmpeg (Linux)
+torchvision==0.29.2
+ffmpeg-python==0.2.0
+ftfy==6.3.1
+regex==2026.9.29
+fvcore==0.1.5.post20221221
+simplejson==4.3.0
+
+# serving (src/serve/): API, monitoring and the web page
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pydantic==2.14.4
+bentoml==1.4.40
+prometheus_client==0.27.0
+httpx==0.29.0
+gradio==6.34.0
 
 # prerequisites listed in the official Moment-DETR README
 tqdm==4.70.1
