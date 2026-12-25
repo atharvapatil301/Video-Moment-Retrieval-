@@ -12,6 +12,13 @@ Given a video and a sentence such as *"the part where the chef adds the garlic"*
 | 4 | Pointer RNN encoder decoder | PyTorch |
 | 5 | Pointer RNN + extra candidate windows | Same model as run 4 |
 
+**Try it live.** The model runs on an NVIDIA T4 on Modal.
+
+- Web page: upload a video and describe a moment at [atharvamp-18402--moment-retrieval-ui.us-east.modal.run](https://atharvamp-18402--moment-retrieval-ui.us-east.modal.run)
+- API with interactive docs: [atharvamp-18402--moment-retrieval-api.us-east.modal.run/docs](https://atharvamp-18402--moment-retrieval-api.us-east.modal.run/docs)
+
+The service sleeps when nobody uses it, so the first request after a while takes about 20 seconds to start.
+
 ## Results (test split)
 
 All numbers come from the official QVHighlights evaluation script. Every setting was tuned on the training split. The pointer RNN checkpoint was chosen by validation R1@0.5, and the test split was used once at the end.
@@ -127,6 +134,23 @@ modal deploy repo/deploy/modal/modal_app.py     # prints the URLs of the API and
 - Modal may run a request on a fresh container, so uploaded videos, their features and query embeddings are also kept in a Modal Volume (`STATE_DIR`). A user can upload, wait, and still ask about the video. Query text is never stored.
 - Each prediction is appended to `predictions.jsonl` in the Volume, without query text. Modal's dashboard shows logs, requests and GPU use. `/metrics` still works, but scraping it every few seconds would keep the GPU container awake and spend credits.
 - Requests longer than 150 s get a redirect from Modal to fetch the result. The web page follows it.
+
+The live deployment:
+
+| | URL |
+|---|---|
+| Web page | https://atharvamp-18402--moment-retrieval-ui.us-east.modal.run |
+| API (the bare URL opens `/docs`) | https://atharvamp-18402--moment-retrieval-api.us-east.modal.run |
+
+```
+API=https://atharvamp-18402--moment-retrieval-api.us-east.modal.run
+curl -L $API/health
+curl -L -F "file=@video.mp4" $API/videos                                   # returns video_id
+curl -L -H "content-type: application/json" -d '{"video_id": "...", "text": "a man throws a ball to his dog"}' $API/queries   # returns query_id
+curl -L -H "content-type: application/json" -d '{"query_id": "...", "mode": "cascade", "top_k": 5}' $API/predict
+```
+
+Use `-L` so curl follows Modal's redirect on long requests.
 
 **Docker image (any server with an NVIDIA GPU).** `deploy/bento/bentofile.yaml` packages the code, weights and the example check into a BentoML image for linux/amd64. On Linux the PyTorch wheel includes the CUDA runtime, so the host only needs the NVIDIA driver and the NVIDIA Container Toolkit.
 
