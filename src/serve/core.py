@@ -4,7 +4,12 @@ A video's CLIP features are computed once, when it is uploaded, because every qu
 them. Its SlowFast features are computed only when a query first needs the full model, and
 then kept for later queries on the same video. One model call runs at a time, so a single GPU
 is never shared by two requests.
+
+With STATE_DIR set (on Modal, a Volume), each video file, its features and each query's
+embedding are also written there, so a restarted or different container can pick them up.
+Query text is never written to disk.
 """
+import json
 import os
 import shutil
 import tempfile
@@ -23,7 +28,9 @@ from repo.src.serve import metrics
 from repo.src.predict_video import MAX_TRAIN_CLIPS, CascadePredictor
 from repo.src.slowfast_features import HERO_DIR, SLOWFAST_CKPT
 
-VIDEO_DIR = Path(os.environ.get("VIDEO_DIR", Path(tempfile.gettempdir()) / "moment_videos"))
+STATE_DIR = Path(os.environ["STATE_DIR"]) if os.environ.get("STATE_DIR") else None
+VIDEO_DIR = (STATE_DIR / "videos" if STATE_DIR else
+             Path(os.environ.get("VIDEO_DIR", Path(tempfile.gettempdir()) / "moment_videos")))
 MAX_VIDEOS = int(os.environ.get("MAX_VIDEOS", 20))           # oldest are deleted past this
 MAX_DURATION_S = float(os.environ.get("MAX_DURATION_S", 600))  # longer uploads are refused
 
@@ -53,13 +60,80 @@ class Video:
 class Query:
     id: str
     video_id: str
-    text: str
-    q: np.ndarray  # (512,), normalized
+    text: str | None  # None when reloaded from disk, where text is not kept
+    q: np.ndarray     # (512,), normalized
+
+
+class Store:
+    """Videos, features and query embeddings on disk. on_write runs after each write (Volume
+    commit on Modal); on_miss runs before reading something not in memory (Volume reload)."""
+
+    def __init__(self, root, on_write=None, on_miss=None):
+        self.meta = Path(root) / "meta"
+        self.meta.mkdir(parents=True, exist_ok=True)
+        self.on_write, self.on_miss = on_write or (lambda: None), on_miss or (lambda: None)
+
+    def save_video(self, v):
+        np.save(self.meta / f"{v.id}.clip.npy", v.clip_v)
+        (self.meta / f"{v.id}.json").write_text(json.dumps(
+            {"name": v.name, "file": v.path.name, "duration": v.duration, "created": time.time()}))
+        self.on_write()
+
+    def save_slowfast(self, v):
+        np.save(self.meta / f"{v.id}.sf.npy", v.slowfast)
+        self.on_write()
+
+    def save_query(self, q):
+        np.save(self.meta / f"q_{q.id}.npy", q.q)
+        (self.meta / f"q_{q.id}.json").write_text(json.dumps({"video_id": q.video_id}))
+        self.on_write()
+
+    def load_video(self, vid):
+        self.on_miss()
+        meta = self.meta / f"{vid}.json"
+        if not meta.is_file():
+            return None
+        m = json.loads(meta.read_text())
+        sf = self.meta / f"{vid}.sf.npy"
+        return Video(vid, m["name"], VIDEO_DIR / m["file"], m["duration"],
+                     np.load(self.meta / f"{vid}.clip.npy"),
+                     np.load(sf) if sf.is_file() else None)
+
+    def load_query(self, qid):
+        self.on_miss()
+        meta = self.meta / f"q_{qid}.json"
+        if not meta.is_file():
+            return None
+        return Query(qid, json.loads(meta.read_text())["video_id"], None,
+                     np.load(self.meta / f"q_{qid}.npy"))
+
+    def prune(self, keep):
+        """Delete all but the newest `keep` videos, with their queries."""
+        metas = sorted(self.meta.glob("[0-9a-f]*.json"),
+                       key=lambda p: json.loads(p.read_text())["created"])
+        old = metas[:max(len(metas) - keep, 0)]
+        if not old:
+            return
+        gone = {p.stem for p in old}
+        for p in old:
+            m = json.loads(p.read_text())
+            (VIDEO_DIR / m["file"]).unlink(missing_ok=True)
+            for f in self.meta.glob(f"{p.stem}.*"):
+                f.unlink(missing_ok=True)
+        for qm in self.meta.glob("q_*.json"):
+            if json.loads(qm.read_text())["video_id"] in gone:
+                for f in self.meta.glob(f"{qm.stem}.*"):
+                    f.unlink(missing_ok=True)
+        self.on_write()
+
+    def count(self):
+        return len(list(self.meta.glob("[0-9a-f]*.json")))
 
 
 class MomentService:
-    def __init__(self, device=None, threshold=None):
+    def __init__(self, device=None, threshold=None, on_write=None, on_miss=None):
         self.predictor = CascadePredictor(device=device, threshold=threshold)
+        self.store = Store(STATE_DIR, on_write, on_miss) if STATE_DIR else None
         self.videos: OrderedDict[str, Video] = OrderedDict()
         self.queries: dict[str, Query] = {}
         self.model_lock = threading.Lock()  # one model call at a time
@@ -99,6 +173,9 @@ class MomentService:
             while len(self.videos) > MAX_VIDEOS:
                 self._drop(next(iter(self.videos)))
             metrics.videos_stored.set(len(self.videos))
+        if self.store:
+            self.store.save_video(video)
+            self.store.prune(MAX_VIDEOS)
         metrics.stage_seconds.labels("clip_features").observe(clip_s)
         metrics.video_duration.observe(duration)
         metrics.uploads.labels("accepted").inc()
@@ -108,17 +185,24 @@ class MomentService:
         video = self.videos.pop(vid)
         for qid in video.queries:
             self.queries.pop(qid, None)
-        video.path.unlink(missing_ok=True)
+        if not self.store:  # with a store, Store.prune decides when files go
+            video.path.unlink(missing_ok=True)
 
     def video(self, vid):
         with self.state_lock:
-            if vid not in self.videos:
-                raise NotFound(f"no video with id {vid}")
-            return self.videos[vid]
+            if vid in self.videos:
+                return self.videos[vid]
+        video = self.store.load_video(vid) if self.store else None
+        if video is None:
+            raise NotFound(f"no video with id {vid}")
+        with self.state_lock:
+            return self.videos.setdefault(vid, video)
 
     def _slowfast(self, video):
         if video.slowfast is None:  # called inside model_lock, so it runs once per video
             video.slowfast = self.predictor.slowfast.encode_video(str(video.path))
+            if self.store:
+                self.store.save_slowfast(video)
         return video.slowfast
 
     # ---- queries and predictions
@@ -133,13 +217,19 @@ class MomentService:
         with self.state_lock:
             self.queries[query.id] = query
             video.queries.append(query.id)
+        if self.store:
+            self.store.save_query(query)
         return query
 
     def query(self, qid):
         with self.state_lock:
-            if qid not in self.queries:
-                raise NotFound(f"no query with id {qid}")
-            return self.queries[qid]
+            if qid in self.queries:
+                return self.queries[qid]
+        query = self.store.load_query(qid) if self.store else None
+        if query is None:
+            raise NotFound(f"no query with id {qid}")
+        with self.state_lock:
+            return self.queries.setdefault(qid, query)
 
     def predict(self, qid, mode="cascade", top_k=10):
         query = self.query(qid)
@@ -184,6 +274,7 @@ class MomentService:
                 "threshold": round(self.predictor.threshold, 4),
                 "slowfast_ready": (HERO_DIR / "slowfast").is_dir() and SLOWFAST_CKPT.is_file(),
                 "ffmpeg": shutil.which("ffmpeg") is not None,
-                "videos_stored": len(self.videos), "max_videos": MAX_VIDEOS,
+                "videos_stored": self.store.count() if self.store else len(self.videos),
+                "max_videos": MAX_VIDEOS, "persistent_storage": self.store is not None,
                 "max_duration_s": MAX_DURATION_S, "trained_max_duration_s":
                 MAX_TRAIN_CLIPS * CLIP_LEN, "uptime_s": round(time.time() - self.started, 1)}

@@ -1,0 +1,53 @@
+# Builds the Docker image of the moment retrieval service for NVIDIA GPUs.
+#
+# From the workspace folder that contains repo/, moment_detr-main/, cache/ and third_party/
+# (set up as in the README, setup steps 1 to 5, with both models trained):
+#   bentoml build -f repo/deploy/bento/bentofile.yaml .
+#   bentoml containerize moment_retrieval:latest --opt platform=linux/amd64 -t moment-retrieval:latest
+# Run on a machine with an NVIDIA GPU and the NVIDIA Container Toolkit:
+#   docker run --gpus all -p 3000:3000 moment-retrieval:latest
+service: "repo.src.serve.service:MomentRetrieval"
+name: moment_retrieval
+description: "Video moment retrieval with a CLIP-only then SlowFast confidence cascade"
+labels:
+  project: cs6140-video-moment-retrieval
+include:
+  # service code
+  - "repo/src/**/*.py"
+  # the cascade threshold is the median CLIP-only confidence on val
+  - "repo/results/pointer_rnn_cliponly/val_preds.jsonl"
+  # official Moment-DETR code: CLIP feature extraction and the eval module imported by cascade.py
+  - "moment_detr-main/run_on_video/data_utils.py"
+  - "moment_detr-main/run_on_video/clip/*.py"
+  - "moment_detr-main/run_on_video/clip/bpe_simple_vocab_16e6.txt.gz"
+  - "moment_detr-main/standalone_eval/eval.py"
+  - "moment_detr-main/standalone_eval/utils.py"
+  # predict_video --check: the example video and its official features
+  - "moment_detr-main/run_on_video/example/*"
+  - "moment_detr-main/features/clip_features/RoripwjYFp8_60.0_210.0.npz"
+  - "moment_detr-main/features/slowfast_features/RoripwjYFp8_60.0_210.0.npz"
+  - "moment_detr-main/features/clip_text_features/qid8056.npz"
+  # weights: the two pointer RNNs (seed 0), CLIP ViT-B/32 and SlowFast 8x8 R50 (Caffe2, Kinetics)
+  - "cache/pointer_rnn_best.pt"
+  - "cache/pointer_rnn_cliponly.pt"
+  - "cache/clip/ViT-B-32.pt"
+  - "cache/slowfast/SLOWFAST_8x8_R50.pkl"
+  # SlowFast model code from the HERO feature extractor (MIT)
+  - "third_party/hero/LICENSE"
+  - "third_party/hero/slowfast/slowfast/**/*.py"
+  - "third_party/hero/slowfast/configs/Kinetics/c2/extract_SLOWFAST_8x8_R50.yaml"
+exclude:
+  - "**/__pycache__"
+python:
+  requirements_txt: "repo/deploy/bento/requirements.txt"
+  lock_packages: false
+docker:
+  distro: debian
+  python_version: "3.10"
+  system_packages:
+    - ffmpeg
+envs:
+  - name: VIDEO_DIR
+    value: /tmp/moment_videos
+  - name: MONITOR_DIR
+    value: /home/bentoml/monitoring

@@ -5,8 +5,15 @@ each prediction is written as one JSON line to monitoring/moment_predictions/dat
 text is never logged. Under plain uvicorn the metrics are still counted but not exposed, and the
 prediction log is skipped.
 
+If PREDICTION_LOG is set (on Modal), each prediction is appended as one JSON line to that file
+instead.
+
 Every label has a small fixed set of values, so each metric stays a few series.
 """
+import json
+import os
+import time
+
 from prometheus_client import Counter, Gauge, Histogram
 
 try:
@@ -44,9 +51,20 @@ videos_stored = Gauge(
 
 def log_prediction(result, video_duration_s):
     """One line per prediction, without the query text."""
-    if bentoml is None:
-        return
     b = result["best_moment"]
+    path = os.environ.get("PREDICTION_LOG")
+    if path or bentoml is None:
+        if path:
+            row = {"video_duration_s": video_duration_s, "mode": result["mode"],
+                   "clip_only_confidence": result["clip_only_confidence"],
+                   "threshold": result["threshold"], "answered_by": result["answered_by"],
+                   "best_start": b["start"], "best_end": b["end"], "best_score": b["score"],
+                   "slowfast_cached": result["slowfast_cached"],
+                   "total_s": result["timing"]["total_s"],
+                   "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime())}
+            with open(path, "a") as f:
+                f.write(json.dumps(row) + "\n")
+        return
     with bentoml.monitor("moment_predictions") as mon:
         mon.log(video_duration_s, name="video_duration_s", role="feature", data_type="numerical")
         mon.log(result["mode"], name="mode", role="feature", data_type="categorical")

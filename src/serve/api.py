@@ -21,7 +21,8 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
 
 from repo.src.predict_video import MAX_TRAIN_CLIPS
@@ -36,6 +37,9 @@ load_error: str | None = None
 @asynccontextmanager
 async def lifespan(_app):
     global service, load_error
+    if service is not None:  # already created by the host (the Modal app does this)
+        yield
+        return
     try:
         service = MomentService()
     except Exception as e:  # reported by /health instead of crashing the server
@@ -97,7 +101,7 @@ class Candidate(Moment):
 class PredictOut(BaseModel):
     query_id: str
     video_id: str
-    query: str
+    query: str | None  # None if the service restarted since the query was added
     mode: str
     best_moment: Moment
     candidates: list[Candidate]
@@ -117,6 +121,13 @@ def health():
         return JSONResponse({"status": "error" if load_error else "starting",
                              "detail": load_error}, status_code=503)
     return service.health()
+
+
+@app.get("/metrics")
+def prometheus_metrics():
+    """Prometheus metrics when the app runs without BentoML (under BentoML, its own /metrics
+    route comes first and also includes these)."""
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
 # ---- inference

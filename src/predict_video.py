@@ -47,6 +47,8 @@ from run_on_video.data_utils import ClipFeatureExtractor  # noqa: E402
 
 CKPT_CLIP_ONLY = CACHE_DIR / "pointer_rnn_cliponly.pt"
 CKPT_FULL = CACHE_DIR / "pointer_rnn_best.pt"
+# a local copy of the CLIP weights (used in the Docker image); otherwise CLIP downloads them
+CLIP_WEIGHTS = CACHE_DIR / "clip" / "ViT-B-32.pt"
 MAX_TRAIN_CLIPS = 75  # QVHighlights videos are at most 150 s
 EXAMPLE_VIDEO = REPO / "run_on_video" / "example" / "RoripwjYFp8_60.0_210.0.mp4"
 EXAMPLE_QID, EXAMPLE_GT = 8056, (106, 122)
@@ -82,7 +84,8 @@ class CascadePredictor:
         self.device = device or pick_device()
         self.threshold = default_threshold() if threshold is None else threshold
         self.clip = ClipFeatureExtractor(framerate=1 / CLIP_LEN, size=224, centercrop=True,
-                                         model_name_or_path="ViT-B/32", device=str(self.device))
+                                         model_name_or_path=str(CLIP_WEIGHTS) if CLIP_WEIGHTS.is_file()
+                                         else "ViT-B/32", device=str(self.device))
         self.cheap = load_model(CKPT_CLIP_ONLY, 512, self.device)
         self.full = load_model(CKPT_FULL, 2816, self.device)
         self._slowfast = None  # loaded the first time a query needs it

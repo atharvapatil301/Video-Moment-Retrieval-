@@ -112,6 +112,32 @@ cd repo/deploy/monitoring && docker compose up -d                  # Grafana at 
 
 The service runs one worker, because uploaded videos and their features are kept in memory and the models share one GPU.
 
+## Deployment
+
+There are two ways to run the service on an NVIDIA GPU.
+
+**Modal (serverless, T4).** `deploy/modal/modal_app.py` runs the API on an NVIDIA T4 and the web page on a CPU. Containers stop after 5 idle minutes, so an idle service costs nothing, and Modal's Starter plan includes monthly free credit (a T4 costs about $0.54 per hour of use). A GPU needs a payment method on the Modal account.
+
+```
+pip install modal==1.6.4
+modal setup                                     # log in once, in the browser
+modal deploy repo/deploy/modal/modal_app.py     # prints the URLs of the API and the web page
+```
+
+- Modal may run a request on a fresh container, so uploaded videos, their features and query embeddings are also kept in a Modal Volume (`STATE_DIR`). A user can upload, wait, and still ask about the video. Query text is never stored.
+- Each prediction is appended to `predictions.jsonl` in the Volume, without query text. Modal's dashboard shows logs, requests and GPU use. `/metrics` still works, but scraping it every few seconds would keep the GPU container awake and spend credits.
+- Requests longer than 150 s get a redirect from Modal to fetch the result. The web page follows it.
+
+**Docker image (any server with an NVIDIA GPU).** `deploy/bento/bentofile.yaml` packages the code, weights and the example check into a BentoML image for linux/amd64. On Linux the PyTorch wheel includes the CUDA runtime, so the host only needs the NVIDIA driver and the NVIDIA Container Toolkit.
+
+```
+bentoml build -f repo/deploy/bento/bentofile.yaml .
+bentoml containerize moment_retrieval:latest --opt platform=linux/amd64 -t moment-retrieval:latest
+docker run --gpus all -p 3000:3000 moment-retrieval:latest
+```
+
+The image is about 4.3 GB. The Grafana setup in `deploy/monitoring/` can scrape it like the local service.
+
 ## Repository layout
 
 ```
@@ -134,7 +160,10 @@ repo/
 │   ├── slowfast_features.py  SlowFast features for new videos, as in the dataset
 │   ├── serve/                api.py (FastAPI), service.py (BentoML), core.py, metrics.py, ui.py (Gradio)
 │   └── results_table.py      builds results/results_table.md
-├── deploy/monitoring/        Prometheus and Grafana (docker compose) with the dashboard
+├── deploy/
+│   ├── monitoring/           Prometheus and Grafana (docker compose) with the dashboard
+│   ├── modal/modal_app.py    serverless deployment on Modal (T4)
+│   └── bento/                BentoML build file and image requirements (NVIDIA Docker image)
 └── results/                  predictions (*_preds.jsonl) and metrics for every run
     ├── pointer_rnn_seeds/    seeds 1 to 4 and the 5-seed summary (seed 0 is pointer_rnn/)
     ├── pointer_rnn_cliponly/ CLIP-only pointer RNN, seed 0

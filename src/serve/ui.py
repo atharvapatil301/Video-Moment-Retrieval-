@@ -47,7 +47,8 @@ def mmss(t):
 def call(method, path, **kw):
     """Call the API. Returns (json, None) or (None, an error message for the page)."""
     try:
-        r = httpx.request(method, f"{API}{path}", timeout=600, **kw)
+        # Modal answers requests longer than 150 s with a 303 to the result, so follow it
+        r = httpx.request(method, f"{API}{path}", timeout=600, follow_redirects=True, **kw)
     except httpx.HTTPError as e:
         return None, f"The service at {API} is not reachable ({type(e).__name__})."
     if r.status_code != 200:
@@ -103,9 +104,10 @@ def explain(r):
 
 def result_html(r, shown=1):
     b = r["best_moment"]
+    query = r.get("query") or ""
     showing = ("" if shown == 1 else
                f'<p class="soft">The player below shows candidate {shown}, not the best moment.</p>')
-    return f"""<div class="box"><p class="soft">Best moment for</p><p class="quote">{escape(r['query'])}</p>
+    return f"""<div class="box"><p class="soft">Best moment for</p><p class="quote">{escape(query)}</p>
 <p class="big">{mmss(b['start'])} to {mmss(b['end'])}</p>
 <p>{explain(r)}</p><p class="soft">Answered in {r['timing']['total_s']:.1f} s.</p>{showing}</div>"""
 
@@ -159,6 +161,7 @@ def on_find(video_id, path, text, mode):
     r, err = call("POST", "/predict", json={"query_id": q["query_id"], "mode": mode, "top_k": 10})
     if err:
         return (*nothing, error_html(err))
+    r["query"] = r.get("query") or text.strip()  # None if the service restarted in between
     b = r["best_moment"]
     return (result_html(r), r, cut(path, b["start"], b["end"]),
             gr.update(value=table(r), visible=True), "")

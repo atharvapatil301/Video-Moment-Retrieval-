@@ -27,6 +27,8 @@ bentoml==1.4.40
 prometheus_client==0.27.0
 httpx==0.29.0
 gradio==6.34.0
+# deploying on Modal (deploy/modal/); 1.6.x is the last release that runs on Python 3.10
+modal==1.6.4
 
 # prerequisites listed in the official Moment-DETR README
 tqdm==4.70.1
