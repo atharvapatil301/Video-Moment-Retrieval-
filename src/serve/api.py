@@ -21,7 +21,7 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
 
@@ -111,6 +111,12 @@ class PredictOut(BaseModel):
     used_slowfast: bool
     slowfast_cached: bool
     timing: dict[str, float]
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    """The bare URL opens the interactive API docs."""
+    return RedirectResponse("/docs")
 
 
 # ---- health
