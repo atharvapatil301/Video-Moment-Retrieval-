@@ -1,6 +1,7 @@
 # Finding the Right Moment in a Video from a Text Description
 
-CS6140 course project by Atharva Patil.
+project by Atharva Patil.
+Started as my CS6140 course project; I extended it into a deployed, monitored service
 
 Given a video and a sentence such as *"the part where the chef adds the garlic"*, the system returns the start and end time of that moment. This task is called **video moment retrieval**. I built it up in steps of increasing complexity and compared each step with the published results of Moment-DETR on the QVHighlights benchmark.
 
